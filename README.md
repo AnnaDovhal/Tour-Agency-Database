@@ -120,12 +120,6 @@ mysql -u root -p --table < sql/03_queries.sql
 - `screenshots/`: queries with their output in MySQL Workbench
 - `docs/`: data flow diagram, logical and physical models
 
-## Notes
-
-- All people, passports and contacts in the sample data are fictional.
-- Queries 4, 5 and 7 were corrected after the coursework, so their results differ from the original version.
-- Known limitations of the sample data: tours 2 and 3 end before they start, some event dates fall outside the dates of their stop, and `country` contains repeated names. `CHECK` constraints on dates and a unique key on `country.name` would prevent the first and last of these.
-
 ## Key Takeaways
 
 This project demonstrates the ability to turn a business process into a data model, normalize it, implement it in MySQL with integrity constraints, and write SQL queries that answer practical business questions.
