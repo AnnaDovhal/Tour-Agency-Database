@@ -8,16 +8,16 @@ The project goes through the full design process: subject area analysis, data fl
 
 ## Business Objectives
 
-The database was designed to answer the following questions:
+The database answers the following questions:
 
 - Which tours fit the client's budget?
 - What is available in a given country within given dates?
 - How much will visas cost for a chosen tour?
-- Which tours within given dates can be taken without a plane?
-- Which tours are last-minute offers?
+- Which tours involve no flights?
+- Which tours depart within the next 5 days?
 - Which discounts are available?
-- What is the most expensive tour as of the current date?
-- Which tours are the most popular?
+- What is the most expensive tour that has not started yet?
+- Which tours sell best?
 
 ## Database Structure
 
@@ -59,35 +59,24 @@ The database consists of 11 tables:
 
 ## Queries and Results
 
-All eight queries are in [`sql/queries.sql`](sql/queries.sql). The screenshots were taken in MySQL Workbench during the coursework in December 2023.
+All eight queries are in [`sql/03_queries.sql`](sql/03_queries.sql), and the output of each one is saved as CSV in [`results`](results). The images below show the query text and its actual output on the sample data.
 
-### 1. Tours within the client's budget
-![Tours within budget](screenshots/01_tours_within_budget.png)
-
-### 2. Trips by country and dates
+### Trips by country and dates
 Joins four tables to show what a client can do in the chosen country.
 ![Trips by country and dates](screenshots/02_trips_by_country_and_dates.png)
 
-### 3. Visa cost for a tour
-Adds up visa prices for the countries on the route. Whitelisted countries need no visa and cost 0.
+### Visa cost for a tour
+Adds up visa prices for all countries on the route. Whitelisted countries need no visa and cost 0.
 ![Visa cost](screenshots/03_visa_cost.png)
 
-### 4. Tours without a plane
-Finds stops within the given dates that are reached by other transport.
-![Tours without a plane](screenshots/04_tours_without_flights.png)
+### Tours without flights
+Excludes a tour if any of its stops is reached by plane.
+![Tours without flights](screenshots/04_tours_without_flights.png)
 
-### 5. Last-minute tours
-Compares the departure date plus 5 days with the current date.
+### Last-minute tours
 ![Last-minute tours](screenshots/05_last_minute_tours.png)
 
-### 6. Available discounts
-![Discounts](screenshots/06_discounts.png)
-
-### 7. The most expensive tour as of the current date
-Looks at tours with a start date up to the current date.
-![Most expensive tour](screenshots/07_most_expensive_tour.png)
-
-### 8. Tour popularity
+### Tour popularity
 `LEFT JOIN` keeps tours that have not been sold yet.
 ![Tour popularity](screenshots/08_tour_popularity.png)
 
@@ -98,28 +87,33 @@ Looks at tours with a start date up to the current date.
 - `JOIN` across four tables and `LEFT JOIN`
 - `CASE WHEN` inside aggregate functions
 - `GROUP BY`, `ORDER BY`, `LIMIT`
-- Date functions
+- `NOT EXISTS` subquery
+- Date functions and session variables
 
 ## How to Run
 
 Requires MySQL 8.0. From the repository folder:
 
 ```bash
-mysql -u root -p -e "CREATE DATABASE tour_firm"
-mysql -u root -p tour_firm < sql/database.sql
-mysql -u root -p --table < sql/queries.sql
+mysql -u root -p < sql/01_schema.sql
+mysql -u root -p < sql/02_sample_data.sql
+mysql -u root -p --table < sql/03_queries.sql
 ```
-
-Queries 5 and 7 use the current date, so their results depend on the day they are run.
 
 ## Project Files
 
-- `sql/database.sql`: database dump with the tables and sample data
-- `sql/queries.sql`: eight queries
-- `screenshots/`: queries with their results in MySQL Workbench
+- `sql/01_schema.sql`: database and tables
+- `sql/02_sample_data.sql`: sample data
+- `sql/03_queries.sql`: eight queries
+- `results/`: output of each query in CSV
+- `screenshots/`: queries with their output
 - `docs/`: data flow diagram, logical and physical models
 
-All people, passports and contacts in the sample data are fictional.
+## Notes
+
+- All people, passports and contacts in the sample data are fictional.
+- Queries 4, 5 and 7 were corrected after the coursework, so their results differ from the original version.
+- Known limitations of the sample data: tours 2 and 3 end before they start, some event dates fall outside the dates of their stop, and `country` contains repeated names. `CHECK` constraints on dates and a unique key on `country.name` would prevent the first and last of these.
 
 ## Key Takeaways
 
