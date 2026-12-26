@@ -52,9 +52,11 @@ The database consists of 11 tables:
 4. **Physical model.** Created MySQL tables with primary, foreign and unique keys, `ENUM` types and unsigned numeric types.
 
 ### Data Flow Diagram
+
 ![Data flow diagram](diagrams/data_flow_diagram.png)
 
 ### Logical Model
+
 ![Logical model](diagrams/logical_model.png)
 
 ## Queries and Results
@@ -62,33 +64,41 @@ The database consists of 11 tables:
 All eight queries are in [`sql/03_queries.sql`](sql/03_queries.sql). The screenshots below show each query and its output in MySQL Workbench. The current date is fixed at 2023-12-21 to match the sample data.
 
 ### 1. Tours within the client's budget
+
 ![Tours within budget](screenshots/01_tours_within_budget.png)
 
 ### 2. Trips by country and dates
 Joins four tables to show what a client can do in the chosen country.
+
 ![Trips by country and dates](screenshots/02_trips_by_country_and_dates.png)
 
 ### 3. Visa cost for a tour
 Adds up visa prices for all countries on the route. Whitelisted countries need no visa and cost 0.
+
 ![Visa cost](screenshots/03_visa_cost.png)
 
 ### 4. Tours without flights
 Excludes a tour if any of its stops is reached by plane.
+
 ![Tours without flights](screenshots/04_tours_without_flights.png)
 
 ### 5. Last-minute tours
 Shows tours that depart within the next 5 days.
+
 ![Last-minute tours](screenshots/05_last_minute_tours.png)
 
 ### 6. Available discounts
+
 ![Discounts](screenshots/06_discounts.png)
 
 ### 7. The most expensive upcoming tour
 Ignores tours that have already started.
+
 ![Most expensive upcoming tour](screenshots/07_most_expensive_upcoming_tour.png)
 
 ### 8. Tour popularity
 `LEFT JOIN` keeps tours that have not been sold yet.
+
 ![Tour popularity](screenshots/08_tour_popularity.png)
 
 ## SQL Techniques
