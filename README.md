@@ -37,7 +37,7 @@ The database consists of 11 tables:
 | visa_country | Visa rules of each country: price and processing time |
 | visa | Visas issued to clients |
 
-![Physical model](docs/physical_model.png)
+![Physical model](diagrams/physical_model.png)
 
 ## Tools & Technologies
 
@@ -52,14 +52,14 @@ The database consists of 11 tables:
 4. **Physical model.** Created MySQL tables with primary, foreign and unique keys, `ENUM` types and unsigned numeric types.
 
 ### Data Flow Diagram
-![Data flow diagram](docs/data_flow_diagram.png)
+![Data flow diagram](diagrams/data_flow_diagram.png)
 
 ### Logical Model
-![Logical model](docs/logical_model.png)
+![Logical model](diagrams/logical_model.png)
 
 ## Queries and Results
 
-All eight queries are in [`sql/03_queries.sql`](sql/03_queries.sql), and the output of each one is saved as CSV in [`results`](results). The screenshots below show each query and its output in MySQL Workbench. The current date is fixed at 2023-12-21 to match the sample data.
+All eight queries are in [`sql/03_queries.sql`](sql/03_queries.sql). The screenshots below show each query and its output in MySQL Workbench. The current date is fixed at 2023-12-21 to match the sample data.
 
 ### 1. Tours within the client's budget
 ![Tours within budget](screenshots/01_tours_within_budget.png)
@@ -116,9 +116,8 @@ mysql -u root -p --table < sql/03_queries.sql
 - `sql/01_schema.sql`: database and tables
 - `sql/02_sample_data.sql`: sample data
 - `sql/03_queries.sql`: eight queries
-- `results/`: output of each query in CSV
 - `screenshots/`: queries with their output in MySQL Workbench
-- `docs/`: data flow diagram, logical and physical models
+- `diagrams/`: data flow diagram, logical and physical models
 
 ## Key Takeaways
 
